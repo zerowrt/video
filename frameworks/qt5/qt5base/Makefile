@@ -378,8 +378,8 @@ define Build/Configure
 			$(if $(CONFIG_PACKAGE_qt5base-plugin-platforms-linuxfb),--qpa=linuxfb,) \
 			--directfb=no \
 			--eglfs=$(if $(CONFIG_BUILD_qt5base-gui_OPENGL_OPENGLES2),yes,no) \
-			--gbm=$(if $(CONFIG_BUILD_qt5base-gui_DRM),yes,no) \
-			--kms=$(if $(CONFIG_BUILD_qt5base-gui_DRM),yes,no) \
+			--gbm=$(if $(and $(CONFIG_PACKAGE_qt5base-gui),$(CONFIG_BUILD_qt5base-gui_DRM)),yes,no) \
+			--kms=$(if $(and $(CONFIG_PACKAGE_qt5base-gui),$(CONFIG_BUILD_qt5base-gui_DRM)),yes,no) \
 			--linuxfb=$(if $(CONFIG_PACKAGE_qt5base-plugin-platforms-linuxfb),yes,no) \
 			--xcb=no \
 			--libudev=$(if $(CONFIG_PACKAGE_qt5base-input-autodiscovery),yes,no) \

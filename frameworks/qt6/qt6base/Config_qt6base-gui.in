@@ -1,11 +1,13 @@
+# No "depends on PACKAGE_qt6base-gui" on the DRM/UDEV options below:
+# platform plugins select qt6base-gui and depend on these symbols, so
+# depending on the package would be a recursive dependency. The Makefile
+# gates the features on PACKAGE_qt6base-gui instead.
 config BUILD_qt6base-gui_DRM
     bool "Include DRM support"
-    depends on PACKAGE_qt6base-gui
     default y
 
 config BUILD_qt6base-gui_UDEV
     bool "Use libudev for input device discovery"
-    depends on PACKAGE_qt6base-gui
     default y
     help
         Input device discovery of the evdev, linuxfb, vnc and eglfs plugins
