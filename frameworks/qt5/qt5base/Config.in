@@ -10,15 +10,17 @@ config BUILD_qt5base-network_SSL
     depends on PACKAGE_qt5base-network
     default y
 
+# No "depends on PACKAGE_qt5base-gui" on the DRM option or the OpenGL
+# choice below: qt5base-gui depends on these symbols, so depending on
+# the package would be a recursive dependency. The Makefile gates the
+# features on PACKAGE_qt5base-gui instead.
 config BUILD_qt5base-gui_DRM
     bool "Include DRM support"
-    depends on PACKAGE_qt5base-gui
     default y
 
 choice
     prompt "Which OpenGL variant to use"
     default BUILD_qt5base-gui_OPENGL_NONE
-    depends on PACKAGE_qt5base-gui
 
 config BUILD_qt5base-gui_OPENGL_OPENGLES2
     bool "es2"
