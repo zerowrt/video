@@ -1,23 +1,25 @@
-# Video packages feed
+# ZeroWrt video feed
 
-## Description
+视频与图形相关的库和应用，如 Mesa、Qt、Weston 等。
 
-This is an OpenWrt package feed containing video / graphics (as in 'higher than just curses') related libraries and applications which are not considered to be so called "core" packages.
+本仓库是 [ZeroWrt](https://github.com/zerowrt) 组织的 `video` feed，基于官方 OpenWrt 25.12.7 钉版 feed，在其之上叠加 ZeroWrt 定制提交。默认分支为 `zerowrt-25.12`，跟随官方 25.12.x 小版本合并更新。
 
-## Usage
+## 使用
 
-To use these packages, add the following line to the feeds.conf
-in the OpenWrt buildroot:
-
-```
-src-git video https://github.com/openwrt/video.git
-```
-
-This feed should be included and enabled by default in the OpenWrt buildroot. To install all its package definitions, run:
+在 OpenWrt/ZeroWrt 构建树的 `feeds.conf.default`（或 `feeds.conf`）中加入：
 
 ```
+src-git video https://github.com/zerowrt/video.git;zerowrt-25.12
+```
+
+然后更新并安装本 feed 的全部软件包定义：
+
+```sh
 ./scripts/feeds update video
 ./scripts/feeds install -a -p video
 ```
 
-The video packages should now appear in menuconfig in section 'Video'.
+## 说明
+
+- 官方基线之上的定制内容见本分支提交历史。
+- 问题反馈与交流请到 ZeroWrt 组织主页：https://github.com/zerowrt
